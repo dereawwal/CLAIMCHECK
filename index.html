@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLAIMCHECK - Trust Checker for News & Claims</title>
+    <meta name="description"
+        content="Verify claims and news articles with CLAIMCHECK. Get instant trust scores and detailed factual analysis.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Boxicons for simple icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+
+<body>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <main class="container">
+        <header class="hero">
+            <div class="logo">
+                <i class='bx bx-check-shield'></i>
+                <span>CLAIMCHECK</span>
+            </div>
+            <h1>Verify Any Claim.</h1>
+            <p>Enter a news headline, quote, or claim below to analyze its factual accuracy and get a detailed trust
+                score.</p>
+
+            <form id="claim-form" class="search-box">
+                <input type="text" id="claim-input" placeholder="e.g. 'Coffee causes dehydration'" required
+                    autocomplete="off">
+                <button type="submit" id="submit-btn" aria-label="Analyze claim">
+                    <i class='bx bx-search'></i>
+                    <span>Analyze</span>
+                </button>
+            </form>
+        </header>
+
+        <!-- Loading State -->
+        <section id="loading-state" class="hidden">
+            <div class="scanner"></div>
+            <p class="loading-text">Analyzing claim across multiple sources...</p>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results-section" class="hidden glass-panel">
+            <div class="score-header">
+                <div class="score-circle" id="score-circle">
+                    <svg viewBox="0 0 36 36" class="circular-chart">
+                        <path class="circle-bg" d="M18 2.0845
+                          a 15.9155 15.9155 0 0 1 0 31.831
+                          a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path class="circle" id="score-path" stroke-dasharray="0, 100" d="M18 2.0845
+                          a 15.9155 15.9155 0 0 1 0 31.831
+                          a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    </svg>
+                    <div class="score-value">
+                        <span id="score-number">0</span><span class="score-percent">%</span>
+                    </div>
+                </div>
+                <div class="score-verdict">
+                    <h2 id="verdict-title">Mostly False</h2>
+                    <p id="claim-playback" class="claim-quote">"Coffee causes dehydration"</p>
+                </div>
+            </div>
+
+            <div class="analysis-content">
+                <div class="analysis-block">
+                    <h3><i class='bx bx-brain'></i> AI Analysis</h3>
+                    <p id="analysis-text">Loading analysis...</p>
+                </div>
+
+                <div class="sources-block">
+                    <h3><i class='bx bx-link-external'></i> Top Sources</h3>
+                    <ul id="sources-list" class="source-list">
+                        <!-- Sources injected here -->
+                    </ul>
+                </div>
+            </div>
+
+            <button id="reset-btn" class="secondary-btn">Verify Another Claim</button>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
